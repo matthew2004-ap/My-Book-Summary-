@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curated Book Summaries - Discover Great Reads</title>
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom styles for Inter font and general body styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Fallback light gray background */
+            background-image: url('https://placehold.co/1920x1080/E0F2F7/FFFFFF?text=Book+Background'); /* Placeholder background image */
+            background-size: cover; /* Cover the entire viewport */
+            background-attachment: fixed; /* Keep background fixed when scrolling */
+            background-position: center center; /* Center the background image */
+            animation: fadeInBackground 2s ease-in-out forwards; /* Fade-in animation for background */
+        }
+
+        /* Keyframes for background fade-in animation */
+        @keyframes fadeInBackground {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+
+        /* Ensure images are responsive */
+        .book-cover {
+            width: 100%;
+            height: 250px; /* Fixed height for consistency */
+            object-fit: cover; /* Cover the area, cropping if necessary */
+            border-radius: 0.5rem; /* Rounded corners for images */
+        }
+        /* Style for the book summary cards */
+        .book-card {
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white for readability */
+            border-radius: 0.75rem; /* More rounded corners */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            animation: fadeIn 1s ease-out forwards; /* Fade-in animation for cards */
+            opacity: 0; /* Start hidden for animation */
+        }
+        .book-card:hover {
+            transform: translateY(-8px); /* More pronounced lift on hover */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+        }
+        /* Delay animation for each card */
+        .book-card:nth-child(1) { animation-delay: 0.1s; }
+        .book-card:nth-child(2) { animation-delay: 0.2s; }
+        .book-card:nth-child(3) { animation-delay: 0.3s; }
+        .book-card:nth-child(4) { animation-delay: 0.4s; }
+        .book-card:nth-child(5) { animation-delay: 0.5s; }
+        .book-card:nth-child(6) { animation-delay: 0.6s; }
+        .book-card:nth-child(7) { animation-delay: 0.7s; }
+        .book-card:nth-child(8) { animation-delay: 0.8s; }
+        .book-card:nth-child(9) { animation-delay: 0.9s; }
+
+        /* Keyframes for card fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Style for the book title */
+        .book-title {
+            font-size: 1.5rem; /* Larger title */
+            font-weight: 700; /* Bold */
+            color: #1a202c; /* Dark text */
+            margin-bottom: 0.5rem;
+        }
+        /* Style for the author name */
+        .book-author {
+            font-size: 1rem;
+            color: #4a5568; /* Gray text */
+            margin-bottom: 1rem;
+        }
+        /* Style for the summary text */
+        .book-summary {
+            font-size: 0.95rem;
+            color: #2d3748; /* Slightly darker gray */
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1; /* Allow summary to take available space */
+        }
+        /* Style for the link button */
+        .book-link {
+            display: inline-block;
+            background-color: #4299e1; /* Blue background */
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+            align-self: flex-start; /* Align button to the start */
+        }
+        .book-link:hover {
+            background-color: #3182ce; /* Darker blue on hover */
+        }
+        /* Header styling */
+        .header {
+            background-color: rgba(45, 55, 72, 0.9); /* Slightly transparent dark header */
+            color: #ffffff;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem; /* Add space below header */
+        }
+        .header-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+        }
+        /* Search bar and sign-in button styling */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .search-input {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #cbd5e0; /* Light gray border */
+            width: 100%;
+            max-width: 400px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #2d3748;
+        }
+        .sign-in-button {
+            background-color: #63b3ed; /* Lighter blue */
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .sign-in-button:hover {
+            background-color: #4299e1; /* Darker blue on hover */
+        }
+        /* Description section */
+        .description-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .description-section p {
+            font-size: 1.1rem;
+            color: #2d3748;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* Footer styling */
+        .footer {
+            background-color: rgba(45, 55, 72, 0.9);
+            color: #ffffff;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
+        }
+        .social-icons a {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin: 0 0.8rem;
+            transition: color 0.2s ease-in-out;
+        }
+        .social-icons a:hover {
+            color: #63b3ed; /* Lighter blue on hover */
+        }
+        .footer p {
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            color: #cbd5e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container mx-auto px-4">
+            <h1 class="header-title">📚 Curated Book Summaries: Discover Your Next Read 📚</h1>
+            <div class="search-container">
+                <input type="text" placeholder="Search for books or authors..." class="search-input">
+                <button class="sign-in-button">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Description Section -->
+    <section class="container mx-auto px-4 description-section">
+        <p>
+            Welcome to our curated collection of book summaries! Here, you'll find concise overviews of popular and impactful books across various genres. Our goal is to help you quickly grasp the core ideas of a book, decide if it's worth a deeper dive, or simply refresh your memory on key concepts. Dive in and discover your next great read!
+        </p>
+    </section>
+
+    <!-- Main Content Area - Book Grid -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Book Card 1 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/AEC6CF/FFFFFF?text=The+Alchemist" alt="The Alchemist Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">The Alchemist</h2>
+                <p class="book-author">By Paulo Coelho</p>
+                <p class="book-summary">
+                    "The Alchemist" by Paulo Coelho is a captivating novel that follows the journey of Santiago, a young Andalusian shepherd, as he embarks on a quest to find a hidden treasure in the Egyptian pyramids. Guided by omens and dreams, Santiago learns to listen to his heart and the "Language of the World," discovering profound truths about destiny, personal legends, and the interconnectedness of all things. The book is a powerful fable about the importance of following one's dreams and finding one's true purpose in life.
+                </p>
+                <a href="https://en.wikipedia.org/wiki/The_Alchemist_(novel)" target="_blank" class="book-link">Read More</a>
+            </div>
+
+            <!-- Book Card 2 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/FFD700/000000?text=Atomic+Habits" alt="Atomic Habits Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">Atomic Habits</h2>
+                <p class="book-author">By James Clear</p>
+                <p class="book-summary">
+                    "Atomic Habits" by James Clear provides a practical and comprehensive framework for improving every day. Clear argues that tiny changes in behavior, or "atomic habits," can lead to remarkable results over time. He introduces the "Four Laws of Behavior Change" (Make it Obvious, Make it Attractive, Make it Easy, Make it Satisfying) to help readers build good habits and break bad ones. This book is a must-read for anyone looking to optimize their personal and professional life through the power of habits.
+                </p>
+                <a href="https://jamesclear.com/atomic-habits" target="_blank" class="book-link">Read More</a>
+            </div>
+
+            <!-- Book Card 3 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/87CEEB/FFFFFF?text=Sapiens" alt="Sapiens Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">Sapiens: A Brief History of Humankind</h2>
+                <p class="book-author">By Yuval Noah Harari</p>
+                <p class="book-summary">
+                    "Sapiens" by Yuval Noah Harari explores the entire history of humankind, from the emergence of Homo sapiens in the Stone Age to the political and technological revolutions of the 21st century. Harari examines how cognitive, agricultural, and scientific revolutions shaped humanity, questioning our fundamental assumptions about what it means to be human and where we are headed. It's a thought-provoking journey through history that challenges conventional wisdom.
+                </p>
+                <a href="https://www.ynharari.com/book/sapiens/" target="_blank" class="book-link">Read More</a>
+            </div>
+
+            <!-- Book Card 4 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/DDA0DD/FFFFFF?text=Psychology+of+Money" alt="The Psychology of Money Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">The Psychology of Money</h2>
+                <p class="book-author">By Morgan Housel</p>
+                <p class="book-summary">
+                    "The Psychology of Money" by Morgan Housel delves into the often-overlooked human side of finance. Housel shares 19 short stories exploring the strange ways people think about money and teaches you how to make better sense of one of life's most important topics. The book emphasizes that managing money isn't just about what you know, but about how you behave, offering timeless lessons on wealth, greed, and happiness.
+                </p>
+                <a href="https://collabfund.com/blog/the-psychology-of-money/" target="_blank" class="book-link">Read More</a>
+            </div>
+
+            <!-- Book Card 5 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/90EE90/000000?text=Educated" alt="Educated Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">Educated</h2>
+                <p class="book-author">By Tara Westover</p>
+                <p class="book-summary">
+                    "Educated" is a memoir by Tara Westover, detailing her journey from growing up in a fundamentalist Mormon household in rural Idaho, where she was denied formal education, to eventually earning a PhD from Cambridge University. It's a powerful story about the transformative power of education, self-invention, and the struggle to reconcile family loyalty with personal growth and intellectual freedom.
+                </p>
+                <a href="https://www.tarawestover.com/book/educated" target="_blank" class="book-link">Read More</a>
+            </div>
+
+            <!-- Book Card 6 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/F08080/FFFFFF?text=Midnight+Library" alt="The Midnight Library Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">The Midnight Library</h2>
+                <p class="book-author">By Matt Haig</p>
+                <p class="book-summary">
+                    "The Midnight Library" by Matt Haig tells the story of Nora Seed, who, faced with regret about her life choices, finds herself in a mysterious library between life and death. Each book in the library offers her a chance to live a different version of her life, exploring what might have been if she had made different decisions. It's a poignant and hopeful novel about finding happiness, accepting oneself, and the infinite possibilities of life.
+                </p>
+                <a href="https://www.matthaig.com/books/the-midnight-library/" target="_blank" class="book-link">Read More</a>
+            </div>
+
+            <!-- New Book Card 7 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/ADD8E6/000000?text=The+Great+Gatsby" alt="The Great Gatsby Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">The Great Gatsby</h2>
+                <p class="book-author">By F. Scott Fitzgerald</p>
+                <p class="book-summary">
+                    "The Great Gatsby" is a classic American novel by F. Scott Fitzgerald, set in the Roaring Twenties. It tells the tragic story of Jay Gatsby, a mysterious millionaire, and his unrequited love for the beautiful Daisy Buchanan. Through the eyes of narrator Nick Carraway, the novel explores themes of the American Dream, social class, wealth, and the destructive nature of obsession.
+                </p>
+                <a href="https://en.wikipedia.org/wiki/The_Great_Gatsby" target="_blank" class="book-link">Read More</a>
+            </div>
+
+            <!-- New Book Card 8 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/F5DEB3/000000?text=1984" alt="1984 Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">1984</h2>
+                <p class="book-author">By George Orwell</p>
+                <p class="book-summary">
+                    "1984" by George Orwell is a dystopian social science fiction novel that describes a totalitarian regime where "Big Brother" watches over everyone and individuality is suppressed. The protagonist, Winston Smith, works for the Ministry of Truth, rewriting history to suit the Party's agenda, but secretly dreams of rebellion. The novel is a chilling warning about the dangers of totalitarianism, surveillance, and thought control.
+                </p>
+                <a href="https://en.wikipedia.org/wiki/Nineteen Eighty-Four" target="_blank" class="book-link">Read More</a>
+            </div>
+
+            <!-- New Book Card 9 -->
+            <div class="book-card p-6">
+                <img src="https://placehold.co/400x250/DAA520/FFFFFF?text=To+Kill+a+Mockingbird" alt="To Kill a Mockingbird Book Cover" class="book-cover mb-4">
+                <h2 class="book-title">To Kill a Mockingbird</h2>
+                <p class="book-author">By Harper Lee</p>
+                <p class="book-summary">
+                    "To Kill a Mockingbird" by Harper Lee is a Pulitzer Prize-winning novel set in the 1930s American South. Narrated by young Scout Finch, it tells the story of her lawyer father, Atticus Finch, defending a black man falsely accused of rape. The book explores themes of racial injustice, prejudice, and the loss of innocence, offering a powerful commentary on morality and compassion.
+                </p>
+                <a href="https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird" target="_blank" class="book-link">Read More</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="social-icons mb-4">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2025 Curated Book Summaries. All rights reserved.</p>
+        <p>Designer: Matthew Adewale</p>
+    </footer>
+</body>
+</html>
